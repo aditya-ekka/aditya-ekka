@@ -21,10 +21,12 @@ Routes use a hash (`/#/professional`) so a static host can open a section direct
 
 ## GitHub Pages
 
-The Vite `base` is `/Portfolio/`, for a project site at:
+This repository deploys to:
 
-`https://<username>.github.io/Portfolio/`
+`https://aditya-ekka.github.io/aditya-ekka/`
 
-Publish the `dist/` folder after `npm run build` (GitHub Actions or the Pages “static files” flow). Do not turn on a SPA fallback unless you also change the router; hash URLs do not need one.
+The workflow in `.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages whenever changes are pushed to `main`.
 
-If the site will live at the domain root (`https://<username>.github.io/`) instead, set `base` in `vite.config.ts` to `"/"`.
+To enable it, open the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source, and save. Then push these files to `main`. The first workflow run will publish the site; later pushes redeploy automatically.
+
+Routes use a hash (for example `/#/professional`), so direct links to sections work without a single-page-app fallback.
